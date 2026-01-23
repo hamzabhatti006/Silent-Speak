@@ -138,18 +138,18 @@ cd ..
 
 You need **two terminal windows**:
 
-**Terminal 1 - Backend (Flask):**
+**Terminal 1 - Frontend (Vite):**
+```bash
+npm run dev
+```
+> Frontend runs on `http://localhost:5173`
+
+**Terminal 2 - Backend (Flask):**
 ```bash
 cd backend
 python3 app.py
 ```
 > Backend runs on `http://localhost:5001`
-
-**Terminal 2 - Frontend (Vite):**
-```bash
-npm run dev
-```
-> Frontend runs on `http://localhost:5173`
 
 ### 7. Open the App
 
