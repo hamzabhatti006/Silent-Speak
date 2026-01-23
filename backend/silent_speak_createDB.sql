@@ -1,7 +1,7 @@
-## Create Data Base
-CREATE DATABASE silent_speak_db;
+-- Create Database
+CREATE DATABASE IF NOT EXISTS silentspeak_test;
 
-USE silent_speak_db;
+USE silentspeak_test;
 
 ## Table Store all user info: { ID , name, username, email, password, timestamp"
 CREATE TABLE users (

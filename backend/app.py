@@ -274,6 +274,12 @@ def _fingers_spread(landmarks, tip1_idx, tip2_idx, threshold=0.15):
     dist = _distance(landmarks[tip1_idx], landmarks[tip2_idx])
     return dist > threshold
 
+def _finger_extended_horizontal(landmarks, tip_idx, mcp_idx, palm_size):
+    """Check if a finger is extended horizontally (to the side)"""
+    # For horizontal extension, check if tip is significantly to the side of MCP
+    horizontal_distance = abs(landmarks[tip_idx]["x"] - landmarks[mcp_idx]["x"])
+    return horizontal_distance > (0.15 * palm_size)
+
 
 def _classify_sign(landmarks):
     """
@@ -354,8 +360,13 @@ def _classify_sign(landmarks):
                   (1.0 if other_fingers_down else 0.0) * 0.25 + \
                   (0.15 if fingers_grouped else 0.0)
     
-    # H: Index and middle together up
-    scores["H"] = (1.0 if index_extended and middle_extended and index_middle_together else 0.0) * 0.8 + \
+    # H: Index and middle together horizontally (rotated 90°)
+    index_extended_horizontal = _finger_extended_horizontal(landmarks, 8, 5, palm_size)
+    middle_extended_horizontal = _finger_extended_horizontal(landmarks, 12, 9, palm_size)
+    # Check if fingers are together vertically (similar y-coordinates) for horizontal H
+    index_middle_together_vertical = abs(landmarks[8]["y"] - landmarks[12]["y"]) < 0.08
+    
+    scores["H"] = (1.0 if index_extended_horizontal and middle_extended_horizontal and index_middle_together_vertical else 0.0) * 0.8 + \
                   (1.0 if not ring_extended and not pinky_extended else 0.0) * 0.2
     
     # L: Index up, thumb out (L shape)

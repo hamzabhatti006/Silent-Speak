@@ -9,14 +9,14 @@ from email.mime.multipart import MIMEMultipart
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "Omar2011",
-    "database": "silent_speak_db",
+    "password": "your_mysql_password",
+    "database": "silentspeak_test",
     "port": 3306
 }
 
 # ---------- EMAIL CONFIG ----------
-SMTP_EMAIL = "boudyattia1@gmail.com"
-SMTP_PASSWORD = "ubfncwwclepluqzc"
+SMTP_EMAIL = "your_email@gmail.com"
+SMTP_PASSWORD = "your_app_password"
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 587
 

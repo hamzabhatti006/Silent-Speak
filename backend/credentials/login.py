@@ -5,8 +5,8 @@ import bcrypt
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "Omar2011",
-    "database": "silent_speak_db",
+    "password": "your_mysql_password",
+    "database": "silentspeak_test",
     "port": 3306
 }
 
