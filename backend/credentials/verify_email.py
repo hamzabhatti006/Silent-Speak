@@ -1,13 +1,6 @@
 import mysql.connector
 
-# ---------- DATABASE CONFIG ----------
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_mysql_password",
-    "database": "silentspeak_test",
-    "port": 3306
-}
+from credentials.config import DB_CONFIG
 
 # ---------- EMAIL VERIFICATION (JSON IN / JSON OUT) ----------
 def verify_email(payload: dict) -> dict:

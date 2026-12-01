@@ -1,14 +1,10 @@
 import mysql.connector
 from mysql.connector import Error
 
+from credentials.config import DB_CONFIG
+
 try:
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Omar2011",
-        database="silent_speak_db",
-        port=3306
-    )
+    connection = mysql.connector.connect(**DB_CONFIG)
 
     if connection.is_connected():
         print("Connected to database")

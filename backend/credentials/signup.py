@@ -5,20 +5,8 @@ import random
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
-# ---------- DATABASE CONFIG ----------
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_mysql_password",
-    "database": "silentspeak_test",
-    "port": 3306
-}
+from credentials.config import DB_CONFIG, SMTP_EMAIL, SMTP_PASSWORD, SMTP_SERVER, SMTP_PORT
 
-# ---------- EMAIL CONFIG ----------
-SMTP_EMAIL = "your_email@gmail.com"
-SMTP_PASSWORD = "your_app_password"
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
 
 
 # ---------- HELPER FUNCTIONS ----------

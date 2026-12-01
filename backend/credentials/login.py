@@ -1,14 +1,7 @@
 import mysql.connector
 import bcrypt
 
-# ---------- DATABASE CONFIG ----------
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_mysql_password",
-    "database": "silentspeak_test",
-    "port": 3306
-}
+from credentials.config import DB_CONFIG
 
 # ---------- LOGIN (JSON IN / JSON OUT) ----------
 def login_user(payload: dict) -> dict:

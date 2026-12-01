@@ -1,13 +1,6 @@
 import mysql.connector
 
-# ---------- DATABASE CONFIG ----------
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_mysql_password",
-    "database": "silentspeak_test",
-    "port": 3306
-}
+from credentials.config import DB_CONFIG
 
 # ---------- GET USER PROGRESS ----------
 def get_user_progress(user_id: int) -> dict:
