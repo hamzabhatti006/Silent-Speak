@@ -38,8 +38,8 @@ Before you begin, install the following:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/hamzabhatti006/silent-speak.git
-cd silent-speak
+git clone https://github.com/hamzabhatti006/Silent-Speak.git
+cd Silent-Speak
 ```
 
 ### 2. Set Up the Database
@@ -141,7 +141,7 @@ Navigate to **http://localhost:5173** in your browser 🎉
 ## 📁 Project Structure
 
 ```
-silent-speak/
+Silent-Speak/
 ├── backend/                    # Python Flask backend
 │   ├── .env.example            # Copy to .env for local config
 │   ├── credentials/            # Auth + progress logic
