@@ -38,8 +38,8 @@ Before you begin, install the following:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/aboudyattia/Silent-Speak.git
-cd Silent-Speak
+git clone https://github.com/hamzabhatti006/silent-speak.git
+cd silent-speak
 ```
 
 ### 2. Set Up the Database
@@ -86,43 +86,24 @@ CREATE TABLE user_progress (
 );
 ```
 
-### 3. Configure Database Credentials
+### 3. Configure Credentials
 
-Update your MySQL password in **all 4 files** in `backend/credentials/`:
+All backend settings live in `backend/credentials/config.py` and are read from environment variables. Copy the example file and fill in your values:
 
-| File | What to Update |
-|------|----------------|
-| `login.py` | `DB_CONFIG["password"]` |
-| `signup.py` | `DB_CONFIG["password"]` + Email settings |
-| `user_progress.py` | `DB_CONFIG["password"]` |
-| `verify_email.py` | `DB_CONFIG["password"]` |
-
-Example configuration:
-
-```python
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "your_actual_mysql_password",  # ← Change this!
-    "database": "silentspeak_test",
-    "port": 3306
-}
+```bash
+cp backend/.env.example backend/.env
 ```
 
-### 4. Configure Email (Optional)
-
-For email verification to work, update `backend/credentials/signup.py`:
-
-```python
-SMTP_EMAIL = "your_email@gmail.com"      # Your Gmail address
-SMTP_PASSWORD = "your_app_password"       # Gmail App Password
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
+```ini
+DB_PASSWORD=your_mysql_password
+# Optional, for verification emails (Gmail App Password):
+SMTP_EMAIL=you@gmail.com
+SMTP_PASSWORD=your_app_password
 ```
 
-> **Note:** For Gmail, enable 2FA and create an [App Password](https://support.google.com/accounts/answer/185833). If you skip this, signup works but emails won't send.
+> **Note:** For Gmail, enable 2FA and create an [App Password](https://support.google.com/accounts/answer/185833). If you skip this, signup works but emails won't send. `backend/.env` is git-ignored.
 
-### 5. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 # Frontend dependencies
@@ -134,7 +115,7 @@ pip3 install -r requirements.txt
 cd ..
 ```
 
-### 6. Start the Application
+### 5. Start the Application
 
 You need **two terminal windows**:
 
@@ -151,7 +132,7 @@ python3 app.py
 ```
 > Backend runs on `http://localhost:5001`
 
-### 7. Open the App
+### 6. Open the App
 
 Navigate to **http://localhost:5173** in your browser 🎉
 
@@ -160,13 +141,15 @@ Navigate to **http://localhost:5173** in your browser 🎉
 ## 📁 Project Structure
 
 ```
-HackTheBias/
+silent-speak/
 ├── backend/                    # Python Flask backend
-│   ├── credentials/            # Database & email config
-│   │   ├── login.py           # Login logic + DB config
-│   │   ├── signup.py          # Signup + email config
-│   │   ├── user_progress.py   # Progress tracking + DB config
-│   │   └── verify_email.py    # Email verification + DB config
+│   ├── .env.example            # Copy to .env for local config
+│   ├── credentials/            # Auth + progress logic
+│   │   ├── config.py          # Env-driven DB & SMTP settings
+│   │   ├── login.py           # Login logic
+│   │   ├── signup.py          # Signup
+│   │   ├── user_progress.py   # Progress tracking
+│   │   └── verify_email.py    # Email verification
 │   ├── app.py                 # Main Flask application
 │   ├── ai_evaluation.py       # AI sign detection
 │   ├── requirements.txt       # Python dependencies
@@ -191,26 +174,15 @@ HackTheBias/
 
 ## 🔧 Configuration Reference
 
-### Database Config (`backend/credentials/*.py`)
-
-```python
-DB_CONFIG = {
-    "host": "localhost",        # MySQL host
-    "user": "root",             # MySQL username
-    "password": "your_password", # MySQL password
-    "database": "silentspeak_test",  # Database name
-    "port": 3306                # MySQL port (default: 3306)
-}
-```
-
-### Email Config (`backend/credentials/signup.py`)
-
-```python
-SMTP_EMAIL = "your_email@gmail.com"
-SMTP_PASSWORD = "your_app_password"  # NOT your Gmail password
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
-```
+| Variable | Default | Purpose |
+|---|---|---|
+| `DB_HOST` | `localhost` | MySQL host |
+| `DB_USER` | `root` | MySQL user |
+| `DB_PASSWORD` | *(empty)* | MySQL password |
+| `DB_NAME` | `silentspeak_test` | Database name |
+| `DB_PORT` | `3306` | MySQL port |
+| `SMTP_EMAIL` / `SMTP_PASSWORD` | *(empty)* | Gmail sender + App Password |
+| `SMTP_SERVER` / `SMTP_PORT` | `smtp.gmail.com` / `587` | SMTP server |
 
 ---
 
@@ -290,10 +262,12 @@ npm install
 
 ## 👥 Contributors
 
+Built in 48 hours at **Hack the Bias** (January 2026).
+
 - [@al1ina](https://github.com/al1ina) - Alina
 - [@aboudyattia](https://github.com/aboudyattia) - Abdelrahman Attia
 - [@AbiyaR2](https://github.com/AbiyaR2)
-- [@hamzabhatti006](https://github.com/hamzabhatti006)
+- [@hamzabhatti006](https://github.com/hamzabhatti006) - Hamza Bhatti (MediaPipe/OpenCV hand-tracking evaluation, MySQL schema)
 
 ---
 
